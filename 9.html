@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jQuery Programs</title>
+<script src="jquery-3.7.1.min.js"></script>
+<style>
+  body { font-family: Arial; margin: 20px; }
+  h3 { color: blue; }
+  div { width: 100px; height: 60px; margin: 10px 0; background: yellow; border: 1px solid black; }
+</style>
+</head>
+<body>
+<h2>jQuery Programs</h2>
+
+<h3>a) Append Content</h3>
+<p>This is a paragraph.</p>
+<ul>
+  <li>HTML</li>
+  <li>CSS</li>
+</ul>
+<button id="b1">Append</button>
+
+<h3>b) Change CSS Style using animate()</h3>
+<button id="b2">Animate</button>
+<div id="box1">Box 1</div>
+
+<h3>c) Change Color of Animated Div</h3>
+<button id="b3">Animate and Change Color</button>
+<div id="box2">Box 2</div>
+<div id="box3">Box 3</div>
+
+<script>
+$(document).ready(function () {
+
+  $("#b1").click(function () {
+    $("p").append(" <b>Appended text.</b>");
+    $("ul").append("<li>New Item</li>");
+  });
+
+  $("#b2").click(function () {
+    $("#box1").animate({ width: "300px", height: "100px", fontSize: "30px" }, 1000);
+  });
+
+  $("#b3").click(function () {
+    $("#box2").animate({ width: "300px" }, 2000);
+    $("div:animated").css("background", "red");
+  });
+
+});
+</script>
+</body>
+</html>

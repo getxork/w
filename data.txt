@@ -1,0 +1,1 @@
+Hello! This text is loaded from data.txt using Ajax.

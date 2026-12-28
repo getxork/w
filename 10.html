@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ajax Programs</title>
+<script src="jquery-3.7.1.min.js"></script>
+<style>
+  body { font-family: Arial; margin: 20px; }
+  h3 { color: blue; }
+  p { background: lightyellow; padding: 8px; }
+</style>
+</head>
+<body>
+<h2>Ajax Programs</h2>
+
+<h3>a) Ajax without jQuery</h3>
+<button onclick="loadText()">Load Text</button>
+<p id="r1"></p>
+
+<h3>b) Ajax with jQuery</h3>
+<button id="b2">Load Text</button>
+<p id="r2"></p>
+
+<h3>c) getJSON() Method</h3>
+<button id="b3">Get JSON</button>
+<p id="r3"></p>
+
+<h3>d) parseJSON() Method</h3>
+<button id="b4">Parse JSON</button>
+<p id="r4"></p>
+
+<script>
+function loadText() {
+  let xhr = new XMLHttpRequest();
+  xhr.onload = function () {
+    document.getElementById("r1").innerHTML = xhr.responseText;
+  };
+  xhr.open("GET", "data.txt");
+  xhr.send();
+}
+
+$(document).ready(function () {
+
+  $("#b2").click(function () {
+    $.ajax({
+      url: "data.txt",
+      success: function (data) {
+        $("#r2").html(data);
+      }
+    });
+  });
+
+  $("#b3").click(function () {
+    $.getJSON("student.json", function (data) {
+      $("#r3").html("Name: " + data.name + ", USN: " + data.usn);
+    });
+  });
+
+  $("#b4").click(function () {
+    let obj = $.parseJSON('{"name":"Asha", "city":"Mysuru"}');
+    $("#r4").html("Name: " + obj.name + ", City: " + obj.city);
+  });
+
+});
+</script>
+</body>
+</html>
